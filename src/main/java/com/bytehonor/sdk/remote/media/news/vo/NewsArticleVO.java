@@ -1,13 +1,13 @@
-package com.bytehonor.sdk.remote.media.resource.vo;
+package com.bytehonor.sdk.remote.media.news.vo;
 
 import java.io.Serializable;
 
 /**
- * 关键词文章信息对象。
+ * 新闻文章信息对象（关键词订阅的外发文章契约）。
  *
  * @author lijianqiang
  */
-public class KeywordArticleVO implements Serializable {
+public class NewsArticleVO implements Serializable {
 
     private static final long serialVersionUID = 4521145813626570354L;
 

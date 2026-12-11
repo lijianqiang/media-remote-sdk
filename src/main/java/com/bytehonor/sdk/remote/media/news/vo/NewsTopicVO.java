@@ -8,7 +8,7 @@ import com.fasterxml.jackson.annotation.JsonProperty;
  * @author lijianqiang
  *
  */
-public class NewsItemVO {
+public class NewsTopicVO {
 
     private Long id;
 
