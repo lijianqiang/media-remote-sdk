@@ -4,7 +4,7 @@ import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import com.bytehonor.sdk.framework.lang.util.JacksonKit;
+import com.bytehonor.sdk.framework.lang.json.JacksonKit;
 
 public class TwitterMediaVOTest {
 
