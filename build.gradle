@@ -21,7 +21,7 @@ repositories {
 dependencies {
     api 'com.bytehonor.sdk:applet-concept-sdk:0.1.9'
     api 'com.bytehonor.sdk:lang-framework-sdk:0.9.0'
-    api 'com.bytehonor.sdk:http-toolkit-sdk:1.0.4'
+    api 'com.bytehonor.sdk:http-beautify-sdk:1.1.0'
     implementation 'org.slf4j:slf4j-api:2.0.20'
     testImplementation 'org.junit.jupiter:junit-jupiter:6.1.3'
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher:6.1.3'

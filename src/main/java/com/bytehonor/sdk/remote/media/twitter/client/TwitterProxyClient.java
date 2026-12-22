@@ -14,7 +14,7 @@ import com.bytehonor.sdk.framework.lang.core.Tools;
 import com.bytehonor.sdk.framework.lang.json.JacksonKit;
 import com.bytehonor.sdk.remote.media.twitter.vo.TwitterTweetVO;
 import com.bytehonor.sdk.remote.media.twitter.vo.TwitterUserVO;
-import com.bytehonor.sdk.toolkit.http.client.HttpBeautifyClient;
+import com.bytehonor.sdk.beautify.http.client.HttpBeautify;
 
 import tools.jackson.core.type.TypeReference;
 
@@ -64,7 +64,7 @@ public class TwitterProxyClient {
         Tools.requireNonNull(username, "username");
         LOG.info("getUserByNameWeb:{}", username);
         String url = WEB_USER_BY_NAME + username;
-        String result = HttpBeautifyClient.get(url);
+        String result = HttpBeautify.get(url);
         JsonResponse<TwitterUserVO> response = JacksonKit.fromJson(result, USER_TYPE_REF);
         return JsonResponse.safeGet(response);
     }
@@ -73,7 +73,7 @@ public class TwitterProxyClient {
         Tools.requireNonNull(uid, "username");
         LOG.info("getUserByIdWeb:{}", uid);
         String url = WEB_USER_BY_ID + uid;
-        String result = HttpBeautifyClient.get(url);
+        String result = HttpBeautify.get(url);
         JsonResponse<TwitterUserVO> response = JacksonKit.fromJson(result, USER_TYPE_REF);
         return JsonResponse.safeGet(response);
     }
@@ -83,7 +83,7 @@ public class TwitterProxyClient {
         LOG.info("listUserFriends:{}", uid);
         Map<String, String> params = new HashMap<String, String>();
         params.put("uid", uid);
-        String result = HttpBeautifyClient.get(WEB_USER_FRIENDS, params);
+        String result = HttpBeautify.get(WEB_USER_FRIENDS, params);
         JsonResponse<DataList<TwitterUserVO>> response = JacksonKit.fromJson(result, FRIENDS_TYPE_REF);
         return JsonResponse.safeGet(response).getList();
     }
@@ -92,7 +92,7 @@ public class TwitterProxyClient {
         Tools.requireNonNull(tweetId, "tweetId");
         LOG.info("getUserProfile:{}", tweetId);
         String url = WEB_TWEET_DETAIL + tweetId;
-        String result = HttpBeautifyClient.get(url);
+        String result = HttpBeautify.get(url);
 
         JsonResponse<TwitterTweetVO> response = JacksonKit.fromJson(result, TWEET_TYPE_REF);
         return JsonResponse.safeGet(response);
@@ -106,7 +106,7 @@ public class TwitterProxyClient {
         if (StringKit.isEmpty(sinceId) == false) {
             params.put("since_id", sinceId);
         }
-        String result = HttpBeautifyClient.get(WEB_USER_TWEETS, params);
+        String result = HttpBeautify.get(WEB_USER_TWEETS, params);
 
         JsonResponse<DataList<TwitterTweetVO>> response = JacksonKit.fromJson(result, TWEETS_TYPE_REF);
         return JsonResponse.safeGet(response);
@@ -116,7 +116,7 @@ public class TwitterProxyClient {
         Tools.requireNonNull(username, "username");
         LOG.info("getUserByName:{}", username);
         String url = V2_USER_BY_NAME + username;
-        String result = HttpBeautifyClient.get(url);
+        String result = HttpBeautify.get(url);
         JsonResponse<TwitterUserVO> response = JacksonKit.fromJson(result,
                 new TypeReference<JsonResponse<TwitterUserVO>>() {
                 });
@@ -127,7 +127,7 @@ public class TwitterProxyClient {
         Tools.requireNonNull(uid, "uid");
         LOG.info("getUserById:{}", uid);
         String url = V2_USER_BY_ID + uid;
-        String result = HttpBeautifyClient.get(url);
+        String result = HttpBeautify.get(url);
         JsonResponse<TwitterUserVO> response = JacksonKit.fromJson(result,
                 new TypeReference<JsonResponse<TwitterUserVO>>() {
                 });
@@ -142,7 +142,7 @@ public class TwitterProxyClient {
         if (StringKit.isEmpty(sinceId) == false) {
             params.put("since_id", sinceId);
         }
-        String result = HttpBeautifyClient.get(V2_TWEET_TIMELINE, params);
+        String result = HttpBeautify.get(V2_TWEET_TIMELINE, params);
         JsonResponse<DataList<TwitterTweetVO>> response = JacksonKit.fromJson(result,
                 new TypeReference<JsonResponse<DataList<TwitterTweetVO>>>() {
                 });
@@ -157,7 +157,7 @@ public class TwitterProxyClient {
         if (size != null) {
             params.put("size", size.toString());
         }
-        String result = HttpBeautifyClient.get(V2_USER_FRIENDS, params);
+        String result = HttpBeautify.get(V2_USER_FRIENDS, params);
         JsonResponse<DataList<TwitterUserVO>> response = JacksonKit.fromJson(result, FRIENDS_TYPE_REF);
         return JsonResponse.safeGet(response).getList();
     }
