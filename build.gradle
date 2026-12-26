@@ -4,7 +4,7 @@ plugins {
 }
 
 group = 'com.bytehonor.sdk'
-version = '0.2.8'
+version = '0.2.9'
 
 java {
     toolchain {
@@ -20,7 +20,7 @@ repositories {
 
 dependencies {
     api 'com.bytehonor.sdk:applet-concept-sdk:0.1.10'
-    api 'com.bytehonor.sdk:lang-framework-sdk:0.10.1'
+    api 'com.bytehonor.sdk:lang-framework-sdk:0.11.0'
     api 'com.bytehonor.sdk:http-beautify-sdk:1.1.4'
     implementation 'org.slf4j:slf4j-api:2.0.20'
     testImplementation 'org.junit.jupiter:junit-jupiter:6.1.3'
